@@ -300,3 +300,40 @@ def function_with_keyword_arguments(**kwargs):
     print("This has Shown Keyword Arguments!: ", kwargs)
     
 function_with_keyword_arguments(first_name = "Abdul", last_name = "Mannan", city = "Lahore")
+
+# ----------
+print('\n')
+# ----------
+
+def repeat(time):
+    def decorater_repeat(func):
+        def wrapper(*args, **kwargs):
+            result = None
+            for _ in range (time):
+                result = func(*args, **kwargs)
+            return result
+        return wrapper
+    return decorater_repeat
+
+@repeat(3)
+def greet(name):
+    print(f"Hello, {name}")
+    
+greet("Abdul Mannan")
+
+
+# ----------
+print('\n')
+# ----------
+
+@repeat(5)
+def greet_with_keyword_argument(name, **info):
+    print(f"Hey! {name} , {info}")
+    
+info = {
+    "Degree" : "BS-AI",
+    "age" : 23,
+    "city" : "Lahore"
+}
+
+greet_with_keyword_argument("Ali", **info)
